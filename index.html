@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wuys Bot v2.0 — All-in-One Discord Security, Moderation &amp; Fun Bot</title>
+<meta name="description" content="Wuys Bot 2.0 is a rebuild. A full security suite, a new game, and reworked core systems, all in one free Discord bot that can carry your whole server.">
+<meta name="theme-color" content="#7c3aed">
+
+<!-- Open Graph / Discord Embed Metadata -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wuysbot.eu.cc/">
+<meta property="og:title" content="Wuys Bot v2.0 — One Bot. Whole Server.">
+<meta property="og:description" content="Full security suite (Anti Nuke, Anti Bot, Verification, Enhanced Honeypot), moderation, logging, tickets, economy, and free server branding. Always $0.">
+<meta property="og:image" content="https://wuysbot.eu.cc/assets/wuysbot_banner.png">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wuys Bot v2.0 — One Bot. Whole Server.">
+<meta name="twitter:description" content="A full Discord security suite, reworked core systems, and free per-server bot customization. Always free.">
+<meta name="twitter:image" content="https://wuysbot.eu.cc/assets/wuysbot_banner.png">
+
+<!-- Inline SVG Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='10' fill='url(%23g)'/%3E%3Crect x='9' y='12' width='18' height='13' rx='4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M18 7v5' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='14.5' cy='18.5' r='1.5' fill='%2322d3ee'/%3E%3Ccircle cx='21.5' cy='18.5' r='1.5' fill='%23f0abfc'/%3E%3C/svg%3E">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<!-- Atmospheric Background -->
+<div class="aurora-canvas" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<!-- Main Application Shell -->
+<div class="shell">
+
+  <!-- Sticky Narrator Sidebar (Desktop) & Top Bar (Mobile) -->
+  <aside class="side" aria-label="Site navigation">
+    <div class="side-top">
+      <div class="side-brand-row">
+        <a href="#s1" class="brand-link">
+          <span class="brand-mark">
+            <img src="assets/wuysbot.png" alt="Wuys Bot" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <svg style="display:none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="8" width="18" height="11" rx="4" />
+              <path d="M12 3v5" />
+              <circle cx="8.5" cy="13.5" r="1.3" fill="#22d3ee" stroke="none" />
+              <circle cx="15.5" cy="13.5" r="1.3" fill="#f0abfc" stroke="none" />
+            </svg>
+          </span>
+          <span class="brand-name">Wuys Bot</span>
+        </a>
+
+        <!-- Mobile Quick Actions -->
+        <div class="mobile-actions">
+          <a class="btn-primary btn-sm" href="https://discord.com/oauth2/authorize?client_id=1510135549573206036&amp;permissions=8&amp;scope=bot%20applications.commands" target="_blank" rel="noopener">
+            Add Bot
+          </a>
+          <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle chapter menu" aria-expanded="false" aria-controls="mobileDrawer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Legal Pills -->
+      <div class="legal-pills">
+        <a class="legal-pill" href="https://wuysbot.eu.cc/tos" target="_blank" rel="noopener">Terms of Service</a>
+        <a class="legal-pill" href="https://wuysbot.eu.cc/privacypolicy" target="_blank" rel="noopener">Privacy Policy</a>
+      </div>
+    </div>
+
+    <!-- Chapter Narrator Counter & Navigation -->
+    <div class="chap">
+      <div class="chap-counter">
+        <div id="chNum">01</div>
+        <span class="chap-total">/ 12</span>
+      </div>
+      <div id="chTitle">Boot</div>
+
+      <nav class="nav-wrap" aria-label="Chapters">
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <ul class="nav">
+          <li><a href="#s1" class="on"><span class="idx">01</span> Boot</a></li>
+          <li><a href="#s2"><span class="idx">02</span> Defense grid</a></li>
+          <li><a href="#s3"><span class="idx">03</span> Arsenal</a></li>
+          <li><a href="#s4"><span class="idx">04</span> Your brand</a></li>
+          <li><a href="#s5"><span class="idx">05</span> One bot</a></li>
+          <li><a href="#s6"><span class="idx">06</span> Why Wuys Bot</a></li>
+          <li><a href="#s7"><span class="idx">07</span> Reviews</a></li>
+          <li><a href="#s8"><span class="idx">08</span> Version log</a></li>
+          <li><a href="#s9"><span class="idx">09</span> Always free</a></li>
+          <li><a href="#s10"><span class="idx">10</span> Support</a></li>
+          <li><a href="#s11"><span class="idx">11</span> Developer</a></li>
+          <li><a href="#s12"><span class="idx">12</span> Launch</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Sidebar Primary CTA -->
+    <a class="btn-primary btn-full sidecta" href="https://discord.com/oauth2/authorize?client_id=1510135549573206036&amp;permissions=8&amp;scope=bot%20applications.commands" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#22d3ee" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <span>Add Wuys Bot</span>
+    </a>
+  </aside>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile chapters">
+    <ul class="nav">
+      <li><a href="#s1" class="on"><span class="idx">01</span> Boot</a></li>
+      <li><a href="#s2"><span class="idx">02</span> Defense grid</a></li>
+      <li><a href="#s3"><span class="idx">03</span> Arsenal</a></li>
+      <li><a href="#s4"><span class="idx">04</span> Your brand</a></li>
+      <li><a href="#s5"><span class="idx">05</span> One bot</a></li>
+      <li><a href="#s6"><span class="idx">06</span> Why Wuys Bot</a></li>
+      <li><a href="#s7"><span class="idx">07</span> Reviews</a></li>
+      <li><a href="#s8"><span class="idx">08</span> Version log</a></li>
+      <li><a href="#s9"><span class="idx">09</span> Always free</a></li>
+      <li><a href="#s10"><span class="idx">10</span> Support</a></li>
+      <li><a href="#s11"><span class="idx">11</span> Developer</a></li>
+      <li><a href="#s12"><span class="idx">12</span> Launch</a></li>
+    </ul>
+    <div class="legal-pills" style="display:flex;margin-top:20px;">
+      <a class="legal-pill" href="https://wuysbot.eu.cc/tos" target="_blank" rel="noopener">Terms of Service</a>
+      <a class="legal-pill" href="https://wuysbot.eu.cc/privacypolicy" target="_blank" rel="noopener">Privacy Policy</a>
+    </div>
+  </div>
+
+  <!-- Main Content Flow -->
+  <main class="main" id="main-content">
+
+    <!-- ==================== CHAPTER 01: BOOT ==================== -->
+    <section class="sec" id="s1" data-t="Boot">
+      <div class="sec-label"><span class="dot" aria-hidden="true"></span> v2.0 · online now</div>
+      <h1 class="hero-title">Wuys Bot 2.0</h1>
+      <p class="lead">
+        Wuys Bot 2.0 is a rebuild. A full <strong>security suite</strong>, a new game, and reworked core systems, all in one bot that can carry your <strong>whole server</strong>.
+      </p>
+
+      <div class="hero-ctas">
+        <a class="btn-primary" href="https://discord.com/oauth2/authorize?client_id=1510135549573206036&amp;permissions=8&amp;scope=bot%20applications.commands" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#22d3ee" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <span>Add Wuys Bot</span>
+        </a>
+        <a class="btn-ghost" href="#s2">See what's new ↓</a>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <div class="stat-value">24</div>
+          <div class="stat-label">servers</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-value cyan">18.3k+</div>
+          <div class="stat-label">members served</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-value orchid">2.5k+</div>
+          <div class="stat-label">largest server, Altheris</div>
+        </div>
+      </div>
+
+      <!-- Security Warning Banner -->
+      <div class="warning-banner">
+        <span style="font-size:1.35rem;line-height:1;" aria-hidden="true">⚠️</span>
+        <p>
+          <strong>Beware of fake bots.</strong> The only official Wuys Bots are
+          <code class="inline-code">Wuys Bot#8194</code>
+          and, coming soon,
+          <code class="inline-code">Wuys Bot#1666</code>.
+          Only add them from this page.
+        </p>
+      </div>
+
+      <!-- Official Bot Legend Cards -->
+      <div class="bot-legend-grid">
+        <div class="card bot-legend-card">
+          <div class="bot-legend-left">
+            <div class="bot-avatar-sm">
+              <img src="assets/wuysbot.png" alt="Wuys Bot#8194" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
+              <span style="display:none;font-size:0.9rem;">🤖</span>
+            </div>
+            <div>
+              <code class="bot-tag">Wuys Bot#8194</code>
+              <span class="bot-sub">English version</span>
+            </div>
+          </div>
+          <span class="status-dot-online" title="Online"></span>
+        </div>
+
+        <div class="card bot-legend-card">
+          <div class="bot-legend-left">
+            <div class="bot-avatar-sm alt">
+              <img src="assets/wuysbot.png" alt="Wuys Bot#1666" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
+              <span style="display:none;font-size:0.9rem;">🤖</span>
+            </div>
+            <div>
+              <code class="bot-tag">Wuys Bot#1666</code>
+              <span class="bot-sub">Vietnamese version · coming soon</span>
+            </div>
+          </div>
+          <span class="badge-pill badge-new">Soon</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 02: DEFENSE GRID ==================== -->
+    <section class="sec" id="s2" data-t="Defense grid">
+      <div class="sec-label">New in v2.0</div>
+      <h2 class="sec-title">Your server, locked down</h2>
+      <p class="lead">
+        Security used to mean stacking extra bots. Now it's built in, and it protects your server at a much higher level.
+      </p>
+
+      <div class="grid-2col">
+        <div class="card hot feature-card rv">
+          <div class="feature-card-head">
+            <h3>Anti Nuke</h3>
+            <span class="badge-pill badge-new">New</span>
+          </div>
+          <p>Shuts down mass-destructive actions before they can wreck your server.</p>
+        </div>
+
+        <div class="card hot feature-card rv">
+          <div class="feature-card-head">
+            <h3>Anti Bot</h3>
+            <span class="badge-pill badge-new">New</span>
+          </div>
+          <p>Keeps unauthorized and malicious bots from getting in.</p>
+        </div>
+
+        <div class="card hot feature-card rv">
+          <div class="feature-card-head">
+            <h3>Verification</h3>
+            <span class="badge-pill badge-new">New</span>
+          </div>
+          <p>Gates new members behind verification before they reach your channels.</p>
+        </div>
+
+        <div class="card feature-card rv">
+          <div class="feature-card-head">
+            <h3>Enhanced Honeypot</h3>
+            <span class="badge-pill badge-reworked">Reworked</span>
+          </div>
+          <p>Trap channels that catch raiders and spam bots. Admins and owners get punished too. Formerly Honeypot Extra.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 03: ARSENAL ==================== -->
+    <section class="sec" id="s3" data-t="Arsenal">
+      <div class="sec-label">Everything else</div>
+      <h2 class="sec-title">Core systems, rebuilt</h2>
+      <p class="lead">
+        Giveaway and Join-to-Create were reworked, and Welcome &amp; Goodbye got a full upgrade for 2.0, alongside everything else you already rely on.
+      </p>
+
+      <div class="arsenal-list">
+        <div class="arsenal-row rv">
+          <div>
+            <h4>Moderation &amp; warnings</h4>
+            <p>Warn, timeout, kick, and ban, with every action logged.</p>
+          </div>
+          <span class="tg">/warn · /ban</span>
+        </div>
+
+        <div class="arsenal-row rv">
+          <div>
+            <h4>Detailed logging</h4>
+            <p>Per-event toggles for messages, roles, channels, nicknames, and voice.</p>
+          </div>
+          <span class="tg">/logtoggle</span>
+        </div>
+
+        <div class="arsenal-row rv">
+          <div>
+            <h4>Welcome &amp; goodbye</h4>
+            <p>Custom messages with optional GIFs, and separate text for leave, kick, and ban.</p>
+          </div>
+          <span class="tg"><b class="tag-orchid">upgraded</b> /setwelcome</span>
+        </div>
+
+        <div class="arsenal-row rv">
+          <div>
+            <h4>Giveaways</h4>
+            <p>A rebuilt giveaway system for running prize draws in your server.</p>
+          </div>
+          <span class="tg"><b class="tag-orchid">reworked</b> Giveaway</span>
+        </div>
+
+        <div class="arsenal-row rv">
+          <div>
+            <h4>Tickets</h4>
+            <p>Private channels, HTML transcripts, and bulk close, delete, or recover.</p>
+          </div>
+          <span class="tg">/ticketcontroller</span>
+        </div>
+
+        <div class="arsenal-row rv">
+          <div>
+            <h4>Economy &amp; casino</h4>
+            <p>Wallet, bank, blackjack, poker, horse racing, Sweep, and the brand-new Tic Tac Toe.</p>
+          </div>
+          <span class="tg"><b class="tag-cyan">new</b> Tic Tac Toe</span>
+        </div>
+
+        <div class="arsenal-row rv">
+          <div>
+            <h4>Voice</h4>
+            <p>Join-to-Create channels that clean up after themselves, plus AFK in VC that reconnects on its own.</p>
+          </div>
+          <span class="tg"><b class="tag-orchid">reworked</b> JTC</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 04: YOUR BRAND ==================== -->
+    <section class="sec" id="s4" data-t="Your brand">
+      <div class="sec-label">The best part</div>
+      <h2 class="sec-title">Make it yours, for free</h2>
+      <p class="lead">
+        Most bots charge you to change their name or avatar. Wuys Bot lets every server customize it fully, with no limits and no fees.
+      </p>
+
+      <div class="free-pills">
+        <span class="free-pill">Name <span>free</span></span>
+        <span class="free-pill">Avatar <span>free</span></span>
+        <span class="free-pill">Banner <span>free</span></span>
+      </div>
+
+      <!-- Side-by-Side Discord Bot Profile Comparison -->
+      <div class="profile-compare-grid">
+
+        <!-- CARD 1: DEFAULT OFFICIAL DISCORD BOT PROFILE -->
+        <div class="discord-frame rv">
+          <div class="discord-card">
+            <div class="discord-banner">
+              <img src="assets/wuysbot_banner.png" alt="Wuys Bot Official Banner" onerror="this.style.display='none';">
+              <div class="discord-banner-scrim"></div>
+              <div class="banner-badge">
+                <span class="banner-dot"></span>
+                <span>Default Profile</span>
+              </div>
+            </div>
+
+            <div class="discord-body">
+              <div class="discord-avatar-row">
+                <div class="discord-avatar-wrap">
+                  <div class="discord-avatar">
+                    <img src="assets/wuysbot.png" alt="Wuys Bot Default Avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
+                    <span style="display:none">🤖</span>
+                  </div>
+                  <span class="discord-status-dot" title="Online"></span>
+                </div>
+
+                <div class="slash-pill" title="Supports Slash Commands">
+                  <span class="slash-icon">/</span>
+                  <span>Slash Commands</span>
+                </div>
+              </div>
+
+              <div class="discord-panel">
+                <div>
+                  <div class="bot-name-row">
+                    <span class="bot-display-name">Wuys Bot</span>
+                    <span class="app-badge">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                      APP
+                    </span>
+                  </div>
+                  <div class="bot-handle">Wuys Bot#8194 · Official Global Profile</div>
+
+                  <div class="panel-divider"></div>
+
+                  <div class="panel-kicker">About Me</div>
+                  <p class="panel-about">
+                    All-in-one server defense, moderation, logging, tickets, economy &amp; fun commands. Always free.
+                  </p>
+
+                  <div class="panel-kicker" style="margin-top:14px;">Popular Commands</div>
+                  <div class="cmd-chips">
+                    <span class="cmd-chip">/config_security</span>
+                    <span class="cmd-chip">/setwelcome</span>
+                    <span class="cmd-chip">/checkgay</span>
+                    <span class="cmd-chip">/checkdih</span>
+                  </div>
+                </div>
+
+                <div class="panel-footer">
+                  <span>Default global appearance</span>
+                  <span>Global</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: SERVER-CUSTOMIZED DISCORD BOT PROFILE -->
+        <div class="discord-frame custom rv">
+          <div class="discord-card">
+            <div id="mockBanner" class="discord-banner">
+              <img id="mockBannerImg" src="assets/wuysbot_customization_1.png" alt="Custom Bot Banner">
+              <div class="discord-banner-scrim"></div>
+
+              <div class="banner-badge override">
+                <span class="banner-dot cyan"></span>
+                <span>Server Override · $0</span>
+              </div>
+
+              <div class="preset-controls">
+                <button type="button" data-preset="0" class="preset-btn">Style 01</button>
+                <button type="button" data-preset="1" class="preset-btn">Style 02</button>
+                <button type="button" data-preset="2" class="preset-btn">Style 03</button>
+                <button type="button" id="randomizePresetBtn" class="randomize-btn" title="Randomize Avatar &amp; Banner">🎲 Random</button>
+              </div>
+            </div>
+
+            <div class="discord-body">
+              <div class="discord-avatar-row">
+                <div class="discord-avatar-wrap">
+                  <label for="uploadAvatarInput" class="discord-avatar-label" title="Click to upload test avatar">
+                    <div id="mockAvatar" class="discord-avatar">
+                      <img id="mockAvatarImg" src="assets/wuysbot_customization_1.png" alt="Custom Bot Avatar">
+                      <span id="mockAvatarFallback" style="display:none">🤖</span>
+                      <span class="discord-avatar-edit">Edit</span>
+                    </div>
+                  </label>
+                  <span class="discord-status-dot" title="Online"></span>
+                </div>
+
+                <span id="mockAssetLabel" class="asset-pill">Avatar #1 · Banner #1</span>
+              </div>
+
+              <div class="discord-panel">
+                <div>
+                  <div class="bot-name-row">
+                    <div class="name-edit-wrap">
+                      <input
+                        id="mockNameInput"
+                        type="text"
+                        value="Cyber Warden"
+                        maxlength="32"
+                        aria-label="Custom server bot nickname"
+                        title="Click to edit custom server nickname"
+                        class="name-input"
+                      >
+                      <span style="margin-left:4px;font-size:11px;color:var(--ink2);" aria-hidden="true">✎</span>
+                    </div>
+                    <span class="app-badge">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                      APP
+                    </span>
+                  </div>
+                  <div class="bot-handle">Wuys Bot#8194 · Custom Server Profile</div>
+
+                  <div class="panel-divider"></div>
+
+                  <div class="panel-kicker">Test Your Own Appearance</div>
+                  <div class="upload-controls">
+                    <input type="file" id="uploadAvatarInput" accept="image/*" hidden>
+                    <input type="file" id="uploadBannerInput" accept="image/*" hidden>
+
+                    <label for="uploadAvatarInput" class="upload-btn">📷 Upload Avatar</label>
+                    <label for="uploadBannerInput" class="upload-btn magenta">🖼️ Upload Banner</label>
+                    <button type="button" id="resetUploadBtn" class="upload-btn reset" title="Reset to preset assets">↺ Reset</button>
+                  </div>
+
+                  <div class="panel-kicker" style="margin-top:14px;">Popular Commands</div>
+                  <div class="cmd-chips">
+                    <span class="cmd-chip">/config_security</span>
+                    <span class="cmd-chip">/setwelcome</span>
+                    <span class="cmd-chip">/checkgay</span>
+                    <span class="cmd-chip">/checkdih</span>
+                  </div>
+                </div>
+
+                <div class="panel-footer">
+                  <span>Upload any image to preview live</span>
+                  <span class="price-free">$0.00/mo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 05: ONE BOT ==================== -->
+    <section class="sec" id="s5" data-t="One bot">
+      <div class="sec-label">Combo bot</div>
+      <h2 class="sec-title">One bot can carry your server</h2>
+      <p class="lead">
+        Version 2.0 replaces every utility, moderation, and security bot in your server. Just pair <strong>Wuys Bot + Jockie Music</strong> — add as many music bots as you need.
+      </p>
+
+      <div class="replaced-block rv">
+        <div class="kicker-mono">Bots Wuys Bot has replaced</div>
+        <div class="chip-cloud">
+          <span class="bot-chip gone"><b>Carl-bot</b><small>logging, reaction role</small></span>
+          <span class="bot-chip gone"><b>Reaction Role</b></span>
+          <span class="bot-chip gone"><b>Dyno</b></span>
+          <span class="bot-chip gone"><b>ECHO</b></span>
+          <span class="bot-chip gone"><b>EmpyManager</b></span>
+          <span class="bot-chip gone"><b>Counting</b></span>
+          <span class="bot-chip gone"><b>Honeypot</b></span>
+          <span class="bot-chip gone"><b>Mimu</b></span>
+          <span class="bot-chip gone"><b>AuthGG</b></span>
+          <span class="bot-chip soon"><b>Word Chain Bot Indently</b><small>coming soon</small></span>
+          <span class="bot-chip soon"><b>Arcane</b><small>coming soon</small></span>
+        </div>
+        <p class="lead" style="margin-top:16px;font-size:0.9rem;">
+          As you can see, Wuys Bot has replaced the work of 9 utility &amp; security bots, with 2 more on the way. <strong style="font-family:var(--font-mono);color:var(--cyan);">PAIR WUYS BOT + JOCKIE MUSIC FOR THE FULL STACK.</strong>
+        </p>
+      </div>
+
+      <div class="card stack-card rv">
+        <div class="feature-card-head" style="margin-bottom:16px;">
+          <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.45rem;color:#fff;">Wuys Bot v2.0</h3>
+          <span class="badge-pill badge-cyan">Available now</span>
+        </div>
+        <div class="chip-cloud" style="align-items:center;">
+          <span class="bot-chip core">
+            <img src="assets/wuysbot.png" alt="Wuys Bot" style="width:20px;height:20px;border-radius:50%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
+            <span style="display:none">🤖</span>
+            <span>Wuys Bot</span>
+          </span>
+          <span style="font-family:var(--font-mono);font-size:0.88rem;color:var(--ink2);">+</span>
+          <span class="bot-chip music">
+            <span>🎵 Jockie Music</span>
+            <small>add as many as you need</small>
+          </span>
+        </div>
+        <p class="lead" style="margin-top:16px;font-size:0.9rem;">
+          <strong>Wuys Bot + Jockie Music (add as many music bots as you need).</strong> Wuys Bot handles every utility, security, ticket, and fun system — just pair it with Jockie Music for voice audio.
+        </p>
+      </div>
+
+      <!-- Terminal Check -->
+      <div class="terminal-window rv">
+        <div class="terminal-bar">
+          <span class="term-dot red"></span>
+          <span class="term-dot yellow"></span>
+          <span class="term-dot green"></span>
+          <span class="term-title">bot-stack-check.sh</span>
+        </div>
+
+        <div class="terminal-body">
+          <div class="term-row">
+            <span class="term-prompt">$</span>
+            <span class="term-q">You add <s>Mimu</s> because it has a very good welcome message?</span>
+            <span class="term-a">Wuys Bot can do that, and even better.</span>
+          </div>
+          <div class="term-row">
+            <span class="term-prompt">$</span>
+            <span class="term-q">You add <s>AuthGG</s> for verification and anti-bot?</span>
+            <span class="term-a">Wuys Bot can do that too.</span>
+          </div>
+          <div class="term-row">
+            <span class="term-prompt">$</span>
+            <span class="term-q">You add <s>Carl-bot</s> for logging and reaction roles?</span>
+            <span class="term-a">Wuys Bot has both built in.</span>
+          </div>
+          <div class="term-row">
+            <span class="term-prompt">$</span>
+            <span class="term-q">You add <s>Reaction Role</s> just for reaction roles?</span>
+            <span class="term-a">Wuys Bot does that too, no extra bot needed.</span>
+          </div>
+          <div class="term-row">
+            <span class="term-prompt">$</span>
+            <span class="term-q">You add <s>Dyno</s> for moderation?</span>
+            <span class="term-a">Wuys Bot covers it, with security on top.</span>
+          </div>
+          <div class="term-row">
+            <span class="term-prompt">$</span>
+            <span class="term-q">You add <s>ECHO</s> to protect your server?</span>
+            <span class="term-a">Wuys Bot has a full security suite built in.</span>
+          </div>
+          <div class="term-row">
+            <span class="term-prompt">$</span>
+            <span class="term-q">You add <s>EmpyManager</s> for Join-to-Create voice channels?</span>
+            <span class="term-a">Wuys Bot can do that, and cleans up empty channels.</span>
+          </div>
+          <div class="term-row">
+            <span class="term-prompt">$</span>
+            <span class="term-q">You add <s>Counting</s> for a counting channel?</span>
+            <span class="term-a">Wuys Bot can do that too.</span>
+          </div>
+          <div class="term-row">
+            <span class="term-prompt">$</span>
+            <span class="term-q">You add <s>Honeypot</s> to trap raiders and spam bots?</span>
+            <span class="term-a">Enhanced Honeypot does that, and punishes admins and owners too.</span>
+          </div>
+          <div class="term-row">
+            <span class="term-prompt">$</span>
+            <span class="term-q">You add <s>Word Chain Bot Indently</s> for a word chain game?</span>
+            <span class="term-a soon">Coming soon.</span>
+          </div>
+          <div class="term-row">
+            <span class="term-prompt">$</span>
+            <span class="term-q">You add <s>Arcane</s> for leveling and ranks?</span>
+            <span class="term-a soon">Coming soon.</span>
+          </div>
+          <div class="term-row">
+            <span class="term-prompt">$</span>
+            <span class="term-q">You need music in voice channels?</span>
+            <span class="term-a">Keep Jockie Music alongside Wuys Bot and add as many bots as you want for music.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 06: WHY WUYS BOT ==================== -->
+    <section class="sec" id="s6" data-t="Why Wuys Bot">
+      <div class="sec-label">The short version</div>
+      <h2 class="sec-title">Why choose Wuys Bot?</h2>
+      <p class="lead lead-cyan">
+        Because <strong>Wuys Bot CAN DO every single job of all the bots it replaces</strong> — not a watered-down substitute, but the full feature set of every utility, moderation, and security bot in one place.
+      </p>
+
+      <div class="grid-2col">
+        <div class="card hot feature-card rv">
+          <h4>One bot, whole server</h4>
+          <p>Wuys Bot replaces 9 utility, moderation, and security bots so you don't have to juggle permissions, dashboards, or overlapping commands.</p>
+        </div>
+
+        <div class="card feature-card rv">
+          <h4>Security built in</h4>
+          <p>Anti Nuke, Anti Bot, Verification, and Enhanced Honeypot protect your server out of the box.</p>
+        </div>
+
+        <div class="card feature-card rv">
+          <h4>Free customization</h4>
+          <p>Rename it, change its avatar, and set a banner for your server. No fees, no limits.</p>
+        </div>
+
+        <div class="card feature-card rv">
+          <h4>Fun on top</h4>
+          <p>Economy, casino, Tic Tac Toe, and meme commands made to get a laugh.</p>
+        </div>
+
+        <div class="card feature-card rv">
+          <h4>Custom emoji everywhere</h4>
+          <p>Wuys Bot no longer uses default emoji. Every emoji is now custom, for a cleaner, more unique look.</p>
+        </div>
+
+        <div class="card feature-card rv">
+          <h4>Always improving</h4>
+          <p>A new version every 7 to 14 days, trusted by 24 servers and 18.3k+ members.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 07: REVIEWS ==================== -->
+    <section class="sec" id="s7" data-t="Reviews">
+      <div class="sec-label">From server owners</div>
+      <h2 class="sec-title">What owners are saying</h2>
+      <p class="lead">Straight from the people running Wuys Bot in their servers.</p>
+
+      <div class="reviews-list">
+        <blockquote class="card review-card rv">
+          <p class="review-quote">
+            Wuys Bot is genuinely worth using. I've been with it since version 1.7, and everything in my server got a lot tidier once I added it. The 2.0 update makes me really comfortable, because I could kick ECHO and bring my bot count down to 3.
+          </p>
+          <footer class="review-footer">
+            <span class="review-avatar">E</span>
+            <div>
+              <b class="review-author">eji.exe</b>
+              <small class="review-meta">Owner of Altheris · 2.5k+ members</small>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="card review-card alt rv">
+          <p class="review-quote">
+            The best part of Wuys Bot is that everything is packed into one bot: free music with no forced voting and low ping, a fun Tic Tac Toe against the AI, a casino and economy with daily jobs, Vietnamese meme commands like checkgay, marry, and slave that crack me up, and a witty reply whenever you mention the bot. AFK and autoreply are handy, tickets open fast with an urgent button, and security and logging are worry-free because the bot cleans up and warns on its own. Natural English, completely free. Exactly what one bot carrying a whole server should feel like.
+          </p>
+          <footer class="review-footer">
+            <span class="review-avatar alt">K</span>
+            <div>
+              <b class="review-author">.khongphaigu</b>
+              <small class="review-meta">Owner of Xiaolin Gaming · 2.2k members</small>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 08: VERSION LOG ==================== -->
+    <section class="sec" id="s8" data-t="Version log">
+      <div class="sec-label">Origin log</div>
+      <h2 class="sec-title">How we got to 2.0</h2>
+
+      <div class="timeline-wrap">
+        <div class="timeline-item rv">
+          <span class="timeline-dot"></span>
+          <span class="timeline-ver">May 30, 2026</span>
+          <h4>Wuys Bot is born</h4>
+          <p>Conceived as Dyno, Carl-bot, and OwO in one bot: entertainment, economy, and simple admin tools.</p>
+        </div>
+
+        <div class="timeline-item rv">
+          <span class="timeline-dot"></span>
+          <span class="timeline-ver">v1.2 to v1.9.6</span>
+          <h4>Going all-in-one</h4>
+          <p>New features those bots never had, especially commands made to get a laugh.</p>
+        </div>
+
+        <div class="timeline-item rv">
+          <span class="timeline-dot"></span>
+          <span class="timeline-ver">v1.9.7</span>
+          <h4>Honeypot Extra</h4>
+          <p>A full anti-raid overhaul with tunable punishments.</p>
+        </div>
+
+        <div class="timeline-item rv">
+          <span class="timeline-dot"></span>
+          <span class="timeline-ver">v1.10</span>
+          <h4>Better welcomes, cleaner tickets</h4>
+          <p>Welcome and goodbye GIFs, a {moderator} placeholder, and /ticketcontroller.</p>
+        </div>
+
+        <div class="timeline-item rv">
+          <span class="timeline-dot"></span>
+          <span class="timeline-ver">v1.10.1</span>
+          <h4>Steadier voice</h4>
+          <p>/vcafk auto-reconnect and /gentempmail.</p>
+        </div>
+
+        <div class="timeline-item now rv">
+          <span class="timeline-dot"></span>
+          <span class="timeline-ver">v2.0 · current</span>
+          <h4>Rebuilt, with security</h4>
+          <p>Anti Nuke, Anti Bot, Verification, and Tic Tac Toe, a fully upgraded Welcome/Goodbye system, reworked Giveaway, Join-to-Create, and Enhanced Honeypot (formerly Honeypot Extra), and a new custom emoji system that replaces default emoji.</p>
+        </div>
+      </div>
+
+      <div class="card vn-card rv">
+        <div class="feature-card-head" style="margin-bottom:12px;">
+          <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.45rem;color:#fff;">Wuys Bot#1666</h3>
+          <span class="badge-pill badge-new">Coming soon</span>
+        </div>
+        <span class="bot-chip core">Wuys Bot#1666 · Vietnamese</span>
+        <p class="lead" style="margin-top:14px;font-size:0.9rem;">
+          <strong>The Vietnamese version of Wuys Bot.</strong> It will be updated just as regularly as Wuys Bot#8194.
+        </p>
+      </div>
+
+      <p style="margin-top:16px;font-family:var(--font-mono);font-size:0.76rem;color:var(--ink2);">
+        A new version ships roughly every 7 to 14 days.
+      </p>
+    </section>
+
+    <!-- ==================== CHAPTER 09: ALWAYS FREE ==================== -->
+    <section class="sec" id="s9" data-t="Always free">
+      <div class="sec-label">The price</div>
+      <h2 class="mega-title">
+        Always free.<br>
+        <span>Forever.</span>
+      </h2>
+      <p class="lead">
+        Every Wuys Bot feature is free, today and in every update to come. No feature will ever be paid.
+      </p>
+
+      <div class="price-grid">
+        <div class="card price-card rv">
+          <b>$0</b>
+          <span>Every system and command</span>
+        </div>
+        <div class="card price-card rv">
+          <b>$0</b>
+          <span>Full customization: name, avatar, and banner</span>
+        </div>
+        <div class="card price-card rv">
+          <b>$0</b>
+          <span>Every future update</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 10: SUPPORT WUYS BOT ==================== -->
+    <section class="sec" id="s10" data-t="Support Wuys Bot">
+      <div class="sec-label">Optional · Keep it running</div>
+      <h2 class="sec-title">Support Wuys Bot</h2>
+      <p class="lead">
+        Wuys Bot is a completely free project — and always will be. If you'd like to help fund server upgrades and fuel even more exciting features in the future, you can donate to support the developer.
+      </p>
+
+      <div class="donate-grid">
+        <div class="donate-col">
+          <!-- PayPal -->
+          <div class="card hot donate-card rv">
+            <div class="donate-head">
+              <div class="donate-brand">
+                <div class="donate-icon paypal">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.72a.77.77 0 0 1 .757-.645h6.597c2.189 0 3.743.524 4.618 1.557.826.976 1.073 2.275.735 3.86-.024.113-.051.23-.082.349-.582 2.416-2.069 4.027-4.421 4.789-.89.288-1.918.434-3.055.434H8.62a.77.77 0 0 0-.758.645l-.786 6.628z"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="donate-kicker">International</span>
+                  <h3>PayPal</h3>
+                </div>
+              </div>
+              <span class="badge-pill badge-cyan">Instant</span>
+            </div>
+
+            <div class="donate-foot">
+              <a href="https://paypal.me/Wuysnee" target="_blank" rel="noopener" class="donate-link">paypal.me/Wuysnee</a>
+              <button type="button" data-copy="https://paypal.me/Wuysnee" data-label="Copy" class="copy-donate-btn">
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Techcombank -->
+          <div class="card donate-card rv">
+            <div class="donate-head">
+              <div class="donate-brand">
+                <div class="donate-icon bank">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 18h20M12 3l10 5H2l10-5z"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="donate-kicker orchid">Bank Transfer</span>
+                  <h3>Techcombank (Vietnam)</h3>
+                </div>
+              </div>
+              <span class="badge-pill badge-new">VietQR</span>
+            </div>
+
+            <div class="donate-foot">
+              <div>
+                <div class="bank-acct">11111112042007</div>
+                <div class="bank-owner">PHAM QUOC HUY</div>
+              </div>
+              <button type="button" data-copy="11111112042007" data-label="Copy Account" class="copy-donate-btn">
+                <span>Copy Account</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- QR Code -->
+        <div class="card qr-card rv">
+          <div class="qr-frame">
+            <div class="qr-inner">
+              <img src="assets/qr.png" alt="Scan QR to Donate" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+              <div style="display:none" class="qr-fallback">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1"/>
+                  <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h7"/>
+                </svg>
+                <span style="font-family:var(--font-mono);font-size:11px;opacity:0.75;">assets/qr.png</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:1.12rem;color:#fff;">Scan QR to Donate</div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink2);margin-top:2px;">Techcombank · 11111112042007</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 11: DEVELOPER ==================== -->
+    <section class="sec" id="s11" data-t="Developer">
+      <div class="sec-label">About the developer</div>
+      <h2 class="sec-title">Meet the developer</h2>
+
+      <div class="card dev-card rv">
+        <div class="dev-monogram" aria-hidden="true">W</div>
+        <div>
+          <b class="dev-handle">@ne8d</b>
+          <small class="dev-realname">Also known as Wuys · Nguyen Ngoc Quy</small>
+          <p class="dev-bio">
+            I specialize in coding Discord bots, and I created Wuys Bot with one sole goal: to make your server as clean as possible.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 12: LAUNCH ==================== -->
+    <section class="sec" id="s12" data-t="Launch">
+      <div class="sec-label">Ready when you are</div>
+      <h2 class="sec-title">Power up your server</h2>
+      <p class="lead">Add Wuys Bot in seconds. No complicated setup to get started.</p>
+
+      <div class="hero-ctas">
+        <a class="btn-primary" href="https://discord.com/oauth2/authorize?client_id=1510135549573206036&amp;permissions=8&amp;scope=bot%20applications.commands" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#22d3ee" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <span>Add Wuys Bot</span>
+        </a>
+      </div>
+
+      <footer class="site-footer">
+        <span>Developed by <code style="font-family:var(--font-mono);color:var(--ink1);">@ne8d</code></span>
+        <div class="footer-links">
+          <a href="https://wuysbot.eu.cc/tos" target="_blank" rel="noopener">Terms of Service</a>
+          <a href="https://wuysbot.eu.cc/privacypolicy" target="_blank" rel="noopener">Privacy Policy</a>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
