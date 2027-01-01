@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wuys Bot Status — Live Service Monitor</title>
+<meta name="description" content="Real-time operational status and response latency for Wuys Bot#8194 and the official wuysbot.cv website.">
+<meta name="theme-color" content="#7c3aed">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wuysbot.cv/status.html">
+<meta property="og:title" content="Wuys Bot Status — Live Service Monitor">
+<meta property="og:description" content="Check live uptime and latency for Wuys Bot#8194 and wuysbot.cv.">
+<meta property="og:image" content="https://wuysbot.cv/assets/wuysbot_banner.png">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='10' fill='url(%23g)'/%3E%3Crect x='9' y='12' width='18' height='13' rx='4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M18 7v5' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='14.5' cy='18.5' r='1.5' fill='%2322d3ee'/%3E%3Ccircle cx='21.5' cy='18.5' r='1.5' fill='%23f0abfc'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<video class="bg-video" autoplay muted loop playsinline aria-hidden="true">
+  <source src="background.mp4" type="video/mp4">
+</video>
+<div class="site-bg" aria-hidden="true"></div>
+<div class="site-grid" aria-hidden="true"></div>
+
+<!-- Top Sticky Navbar -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">
+        <img src="assets/wuysbot.png" alt="Wuys Bot" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <svg style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="8" width="18" height="11" rx="4"/>
+          <path d="M12 3v5"/>
+          <circle cx="8.5" cy="13.5" r="1.3" fill="#22d3ee" stroke="none"/>
+          <circle cx="15.5" cy="13.5" r="1.3" fill="#f0abfc" stroke="none"/>
+        </svg>
+      </span>
+      <span class="brand-text">Wuys Bot</span>
+      <span class="version-chip">v2.1</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html#features">Security &amp; Core</a>
+      <a href="index.html#commands">Commands</a>
+      <a href="index.html#customize">Free Branding</a>
+      <a href="index.html#support">Support</a>
+      <a href="status.html" class="nav-active">Status</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="nav-legal" href="https://wuysbot.cv/tos" target="_blank" rel="noopener">ToS</a>
+      <a class="nav-legal" href="https://wuysbot.cv/privacypolicy" target="_blank" rel="noopener">Privacy</a>
+      <a class="btn btn-primary btn-sm" href="https://discord.com/oauth2/authorize?client_id=1510135549573206036&amp;permissions=8&amp;scope=bot%20applications.commands" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#22d3ee" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span>Add Wuys Bot</span>
+      </a>
+      <button type="button" id="mobileToggle" class="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobileNav" class="mobile-nav">
+    <div class="mobile-nav-grid">
+      <a href="index.html">Home</a>
+      <a href="index.html#features">Security &amp; Core</a>
+      <a href="index.html#commands">120 Commands</a>
+      <a href="index.html#support">Support</a>
+      <a href="status.html">Status</a>
+      <a href="https://wuysbot.cv/tos" target="_blank" rel="noopener">Terms of Service</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section section-hero status-section">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:28px;">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Live Telemetry</span>
+        <h1 class="h1" style="font-size:clamp(2.2rem, 4.4vw, 3.2rem);">System <span class="grad">Status</span></h1>
+        <p class="lead">
+          Real-time health checks directly from your browser for <strong>Wuys Bot#8194</strong> and the official <strong>wuysbot.cv</strong> website.
+        </p>
+      </div>
+
+      <!-- Overall Status Banner -->
+      <div id="overallBanner" class="card status-overall checking">
+        <div class="status-overall-left">
+          <span id="overallDot" class="status-indicator checking" aria-hidden="true"></span>
+          <div>
+            <div id="overallTitle" class="status-overall-title">Checking services…</div>
+            <div id="overallSub" class="status-overall-sub">Pinging bot worker and main website</div>
+          </div>
+        </div>
+        <div class="status-overall-actions">
+          <div class="status-meta-pill">
+            <span>Next ping:</span>
+            <strong id="countdownText">30s</strong>
+          </div>
+          <button type="button" id="refreshBtn" class="btn btn-secondary btn-sm">
+            <span id="refreshBtnLabel">Refresh Now</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Service Cards -->
+      <div class="status-grid">
+        <!-- Service 1: Discord Bot -->
+        <article class="card status-card" id="cardBot">
+          <div class="status-card-head">
+            <div class="status-service-id">
+              <div class="verify-bot-avatar" style="width:44px;height:44px;">
+                <img src="assets/wuysbot.png" alt="Wuys Bot#8194" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+                <svg style="display:none" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="8" width="18" height="11" rx="4"/>
+                  <path d="M12 3v5"/>
+                  <circle cx="8.5" cy="13.5" r="1.4" fill="#22d3ee" stroke="none"/>
+                  <circle cx="15.5" cy="13.5" r="1.4" fill="#f0abfc" stroke="none"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="status-service-name">Wuys Bot#8194</h2>
+                <span class="status-endpoint">Discord Bot · Protected Endpoint</span>
+              </div>
+            </div>
+            <span id="botBadge" class="pill pill-violet">Checking</span>
+          </div>
+
+          <div class="status-stats-row" style="grid-template-columns:repeat(3, minmax(0, 1fr));">
+            <div class="status-kv">
+              <span>Latency</span>
+              <strong id="botLatency">—</strong>
+            </div>
+            <div class="status-kv">
+              <span>HTTP</span>
+              <strong id="botHttp">—</strong>
+            </div>
+            <div class="status-kv">
+              <span>State</span>
+              <strong id="botState">—</strong>
+            </div>
+          </div>
+
+          <div class="status-history-wrap">
+            <div class="status-history-head">
+              <span id="botHistoryLabel">Recent checks (this browser)</span>
+              <span id="botUptime">—% up</span>
+            </div>
+            <div id="botHistory" class="status-bars" aria-label="Bot recent check history"></div>
+          </div>
+        </article>
+
+        <!-- Service 2: Main Website -->
+        <article class="card status-card" id="cardSite">
+          <div class="status-card-head">
+            <div class="status-service-id">
+              <div class="verify-bot-avatar" style="width:44px;height:44px;">
+                <img src="assets/wuysbot.png" alt="Wuys Bot Website" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+                <svg style="display:none" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="status-service-name">Main Website</h2>
+                <a href="https://wuysbot.cv" target="_blank" rel="noopener" class="status-endpoint status-endpoint-link">https://wuysbot.cv</a>
+              </div>
+            </div>
+            <span id="siteBadge" class="pill pill-violet">Checking</span>
+          </div>
+
+          <div class="status-stats-row">
+            <div class="status-kv">
+              <span>Latency</span>
+              <strong id="siteLatency">—</strong>
+            </div>
+            <div class="status-kv">
+              <span>HTTP</span>
+              <strong id="siteHttp">—</strong>
+            </div>
+            <div class="status-kv">
+              <span>State</span>
+              <strong id="siteState">—</strong>
+            </div>
+            <div class="status-kv">
+              <span>Domain</span>
+              <strong>wuysbot.cv</strong>
+            </div>
+          </div>
+
+          <div class="status-history-wrap">
+            <div class="status-history-head">
+              <span id="siteHistoryLabel">Recent checks (this browser)</span>
+              <span id="siteUptime">—% up</span>
+            </div>
+            <div id="siteHistory" class="status-bars" aria-label="Website recent check history"></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Footer Info Row -->
+      <div class="card status-foot-card">
+        <div class="status-foot-meta">
+          <span>Last checked: <strong id="lastChecked">—</strong></span>
+          <span class="status-sep">·</span>
+          <span>Auto-refresh every <strong>30s</strong></span>
+          <span class="status-sep">·</span>
+          <button type="button" id="clearHistoryBtn" class="status-link-btn">Clear local history</button>
+        </div>
+        <a href="index.html" class="btn btn-secondary btn-sm">← Back to Home</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="container footer">
+  <span>Wuys Bot v2.1 · Developed by <code style="font-family:var(--font-mono);color:var(--ink-muted);">@ne8d</code></span>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#commands">Commands</a>
+    <a href="status.html">Status</a>
+    <a href="https://wuysbot.cv/tos" target="_blank" rel="noopener">Terms of Service</a>
+    <a href="https://wuysbot.cv/privacypolicy" target="_blank" rel="noopener">Privacy Policy</a>
+  </div>
+</footer>
+
+<script src="status.js"></script>
+</body>
+</html>
